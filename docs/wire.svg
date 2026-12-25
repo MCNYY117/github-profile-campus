@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright (c) 2026 NYY (MCNYY117) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 122" width="760" height="122"
+     id="still" role="img" aria-labelledby="title desc">
+  <title id="title">一条静止的网线，一段移动的高光</title>
+  <desc id="desc">一小段白色虚线沿蓝色网线从核心交换机流向接入交换机。两端和底线固定。</desc>
+  <style>
+    @keyframes traffic {
+      from { stroke-dashoffset: 24; }
+      45%, 100% { stroke-dashoffset: -260; }
+    }
+    .pulse { animation: traffic 4s linear infinite; }
+    #still:target .pulse { animation: none; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
+  </style>
+  <rect width="760" height="122" rx="12" fill="#0b1724"/>
+  <g fill="#1c2c3c" stroke="#40566c">
+    <rect x="16" y="14" width="166" height="54" rx="6"/>
+    <rect x="578" y="54" width="166" height="54" rx="6"/>
+  </g>
+  <g fill="#d5e6f4" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18">
+    <text x="80" y="47">CORE</text>
+    <text x="680" y="87">ACCESS</text>
+  </g>
+  <g fill="#09192c" stroke="#83b5d8" stroke-width="2">
+    <rect x="139" y="29" width="29" height="24" rx="2"/>
+    <rect x="592" y="69" width="29" height="24" rx="2"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M154 41H293C390 41 370 81 467 81H606" stroke="#154878" stroke-width="12"/>
+    <path d="M154 41H293C390 41 370 81 467 81H606" stroke="#218bd4" stroke-width="7"/>
+    <path d="M154 39H293C390 39 370 79 467 79H606" stroke="#92d9ff" stroke-width="1.5"/>
+    <path d="M154 41H293C390 41 370 81 467 81H606" class="pulse" pathLength="230"
+          stroke="#e6feff" stroke-width="4.8" stroke-dasharray="21 263"/>
+  </g>
+  <g fill="#2489c6" stroke="#9bdfff" stroke-width="1.5">
+    <rect x="143" y="33" width="20" height="16" rx="2"/>
+    <rect x="597" y="73" width="20" height="16" rx="2"/>
+  </g>
+  <g fill="#5feaaf">
+    <circle cx="120" cy="41" r="3.5"/>
+    <circle cx="640" cy="81" r="3.5"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 这是 [NYY 的 GitHub 个人主页](https://github.com/MCNYY117) 的源码。一根网线从 WAN 入口穿过防火墙、核心交换机和接入交换机，最后接到显示器上。设备之间的三行字写职业经历，屏幕里展示网络拓扑、三维园区和业务系统之间的关系。
 
-[在线效果](https://github.com/MCNYY117) · [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) · [手机布局](docs/NYY-mobile.png) · [交给 AI 改造](docs/AI-GUIDE.md) · [历史版本](examples/)
+[在线效果](https://github.com/MCNYY117) · [技术分享](docs/HOW-IT-WORKS.md) · [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) · [手机布局](docs/NYY-mobile.png) · [交给 AI 改造](docs/AI-GUIDE.md) · [历史版本](examples/)
 
 [![NYY 主页静态预览，点击查看实际动画](docs/NYY-network.png)](https://github.com/MCNYY117)
 
@@ -10,6 +10,7 @@
 
 | 你想做什么 | 建议从这里开始 |
 | --- | --- |
+| 想知道一张 SVG 里的园区为什么会转 | [从三维模型到 282 帧动画](docs/HOW-IT-WORKS.md)，附原始画面、网线动效示例和可运行的检查代码。 |
 | 先看看效果 | 下载上方的 HTML 文件，用浏览器打开。点「放大园区」后拖动模型，或用左右方向键切换场景。 |
 | 换成自己的简介 | 编辑 [profile.json](profile.json)，然后运行 `npm run build`。 |
 | 只借鉴网线和设备的设计 | 看 [hardware.mjs](src/hardware.mjs) 里的 `wire`、`hardware` 和 `compactHardware`。 |
