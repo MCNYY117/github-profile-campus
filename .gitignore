@@ -1,0 +1,12 @@
+/dist/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+examples/*/frames/
+examples/*/*.svg
+examples/*/*.stl
+examples/*/*.html
+examples/*/README.md

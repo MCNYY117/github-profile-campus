@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.stl binary
+*.mp4 binary
+src/frames/** linguist-generated=true
