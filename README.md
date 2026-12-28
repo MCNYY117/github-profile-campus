@@ -2,9 +2,11 @@
 
 这是 [NYY 的 GitHub 个人主页](https://github.com/MCNYY117) 的源码。一根网线从 WAN 入口穿过防火墙、核心交换机和接入交换机，最后接到显示器上。设备之间的三行字写职业经历，屏幕里展示网络拓扑、三维园区和业务系统之间的关系。
 
-[在线效果](https://github.com/MCNYY117) · [技术分享](docs/HOW-IT-WORKS.md) · [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) · [手机布局](docs/NYY-mobile.png) · [交给 AI 改造](docs/AI-GUIDE.md) · [历史版本](examples/)
+[在线效果](https://github.com/MCNYY117) · [查看静态版](https://github.com/MCNYY117/MCNYY117/blob/main/reduced-motion.md) · [技术分享](docs/HOW-IT-WORKS.md) · [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) · [手机布局](docs/NYY-mobile.png) · [交给 AI 改造](docs/AI-GUIDE.md) · [历史版本](examples/)
 
 [![NYY 主页静态预览，点击查看实际动画](docs/NYY-network.png)](https://github.com/MCNYY117)
+
+桌面和手机主页都默认播放动画，即使系统启用了「减少动态效果」也会播放。如需静止画面，可在主页底部点「查看静态版」。静态版保留了返回动画版和查看三维模型的链接。
 
 ## 从哪里开始
 
@@ -27,7 +29,9 @@ cd github-profile-campus
 npm run build
 ```
 
-在浏览器打开 `dist/NYY-preview.html`。只想看自己的版本时，编辑 [profile.json](profile.json) 后再次构建并刷新页面。运行 `npm test` 会重新构建并检查桌面、手机、动画时间线和 STL 文件。
+在浏览器打开 `dist/NYY-preview.html`。交互预览默认播放完整动画。点「减少动效」后，指示灯停止闪烁，连线上的流光消失，园区仍会依次展示五个视角，切换时省去旋转过渡。想停下来读标注，可以点「暂停动效」。
+
+只想看自己的版本时，编辑 [profile.json](profile.json) 后再次构建并刷新页面。运行 `npm test` 会重新构建并检查桌面、手机、动画时间线和 STL 文件。
 
 | 配置 | 怎么填 |
 | --- | --- |
@@ -40,11 +44,13 @@ npm run build
 
 ## 发布到自己的 GitHub 主页
 
-1. 打开 `dist/profile/`。里面的 `README.md`、`NYY-network.svg`、`NYY-mobile.svg`、`smart-campus.stl` 需要放在同一目录。
-2. 在 GitHub 上使用与你用户名同名的公开仓库，将上述文件放在默认分支根目录。已有主页时，先备份，再把生成的 `<picture>` 和外层链接合并到自己的 README。保留原内容和需要的授权说明。
-3. 提交后从个人资料页检查桌面和手机显示，并试一次模型链接。详见 [GitHub 个人资料 README 文档](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)。
+使用本地构建的 `dist/profile/`，或下载 [NYY-profile.zip](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-profile.zip)，解压后打开 `profile/`。压缩包另附许可文件，交互预览 `NYY-preview.html` 可单独下载。
 
-GitHub 读取两份自包含 SVG，在窄屏切换为纵向布局。点击画面可打开 STL 模型。彩色 WebGL、手动拖动、放大和调速都在本地 HTML 预览里。页面内的楼宇和设备是示意模型。
+1. 在与你用户名同名的公开仓库中，把 `profile/` 内的七个文件放在默认分支根目录。动画版用 `README.md`、`NYY-network.svg` 和 `NYY-mobile.svg`，静态版用 `reduced-motion.md`、`NYY-network-still.svg` 和 `NYY-mobile-still.svg`。两版共用 `smart-campus.stl`。
+2. 已有主页时，先备份，再把生成的 `<picture>`、外层链接和「查看静态版」入口合并到自己的 README。保留原内容和需要的授权说明。
+3. 提交后从个人资料页检查桌面和手机显示，试一次动画版与静态版之间的跳转，确认两边都能打开模型。详见 [GitHub 个人资料 README 文档](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)。
+
+GitHub 按屏幕宽度选择对应的自包含 SVG，在窄屏切换为纵向布局。点击画面可打开 STL 模型。彩色 WebGL、手动拖动、放大和调速都在本地 HTML 预览里。页面内的楼宇和设备是示意模型。
 
 ## 修改三维场景
 

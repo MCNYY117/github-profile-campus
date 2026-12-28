@@ -40,7 +40,7 @@ const hardwareDefs=`<defs>
  @keyframes hwLight{0%,37%,48%,84%,100%{opacity:1}41%,44%,89%,94%{opacity:.26}}
  .hwBlink{animation:hwLight 2s linear infinite}
  .hwTraffic{animation:hwTraffic 4s linear infinite}
- @media (prefers-reduced-motion:reduce){.hwBlink{animation:none}.hwTraffic{animation:none;opacity:0}}
+ .reduced .hwBlink{animation:none}.reduced .hwTraffic{animation:none;display:none}
 </style>`
 function rack(y,h,body){
  let side=`<rect x="0" y="${-h/2}" width="34" height="${h}" rx="4" fill="url(#hwEar)" stroke="#435160"/>${use('hwBolt',17,17-h/2)}${use('hwBolt',17,h/2-17)}`

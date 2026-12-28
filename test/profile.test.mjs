@@ -34,7 +34,10 @@ test('GitHub images are self-contained and include all five viewpoints',()=>{
   assert.equal((svg.match(/data:image\/webp;base64,/g)||[]).length,plan.count)
   assert.equal((svg.match(/class="callout view/g)||[]).length,plan.cuts.length)
   assert.ok(svg.includes(plan.period+'ms'))
-  assert.ok(svg.includes('prefers-reduced-motion'))
+  assert.doesNotMatch(svg,/prefers-reduced-motion|<svg[^>]*class="reduced"/)
+  for (const effect of ['hwLight','hwTraffic','tpFlow','intTx','f0','depthCue','cap0']){
+   assert.ok(svg.includes('animation:'+effect+' '),name+' is missing '+effect)
+  }
  }
  const stl=file('smart-campus.stl')
  assert.ok(md.includes('smart-campus.stl'))
@@ -59,4 +62,42 @@ test('camera completes one revolution with continuous framing',()=>{
   const a=lens(i-1e-6),b=lens(i+1e-6)
   a.forEach((v,j)=>assert.ok(Math.abs(v-b[j])<.001))
  }
+})
+
+test('both profile pages have responsive images, a model and a working return link',()=>{
+ assert.ok(file('README.md').toString().includes('href="reduced-motion.md"'))
+ assert.ok(file('reduced-motion.md').toString().includes('href="README.md"'))
+ for(const [page,suffix] of [['README.md',''],['reduced-motion.md','-still']]){
+  const md=file(page).toString()
+  assert.ok(md.includes('href="smart-campus.stl"'))
+  assert.ok(md.includes('media="(max-width: 680px)" srcset="NYY-mobile'+suffix+'.svg"'))
+  assert.ok(md.includes('src="NYY-network'+suffix+'.svg"'))
+  for(const [,path] of md.matchAll(/(?:href|src|srcset)="([^"]+)"/g)){
+   assert.match(path,/^[a-z0-9.-]+$/i)
+   assert.ok(file(path).length)
+  }
+ }
+})
+test('static layouts use just the first view and suppress all ambient motion',()=>{
+ for(const layout of ['network','mobile']){
+  const svg=file('NYY-'+layout+'-still.svg').toString()
+  const full=file('NYY-'+layout+'.svg').toString()
+  assert.match(svg,/<svg[^>]*class="reduced"/)
+  assert.doesNotMatch(svg,/<script|<foreignObject|prefers-reduced-motion|class="turn |@keyframes (?:cap|f\d|depthCue)|(?:href|src)="(?:https?:|file:|\/\/)/i)
+  assert.equal((svg.match(/data:image\/webp;base64,/g)||[]).length,1)
+  assert.ok(svg.includes(read('src/frames/0.webp').toString('base64')))
+  assert.equal(svg.match(/viewBox="[^"]+"/)[0],full.match(/viewBox="[^"]+"/)[0])
+  for (const cls of ['hwBlink','hwTraffic','tpPacket','intGlow']){
+   assert.ok(svg.includes('.reduced .'+cls+'{animation:none'))
+  }
+ }
+})
+test('motion is an explicit choice in the interactive preview and the wire example',()=>{
+ const html=read('dist/NYY-preview.html').toString()
+ const wire=read('docs/wire.svg').toString()
+ assert.doesNotMatch(html+wire,/prefers-reduced-motion/)
+ assert.match(html,/id="motion" aria-pressed="false"/)
+ assert.match(html,/id="pause"/)
+ assert.match(wire,/#still:target \.pulse/)
+ assert.match(wire,/animation: traffic 4s linear infinite/)
 })

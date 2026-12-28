@@ -12,7 +12,6 @@
     }
     .pulse { animation: traffic 4s linear infinite; }
     #still:target .pulse { animation: none; opacity: 0; }
-    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
   </style>
   <rect width="760" height="122" rx="12" fill="#0b1724"/>
   <g fill="#1c2c3c" stroke="#40566c">

@@ -25,7 +25,7 @@ export function systems(m){
  const bar=`<style>
  @keyframes intTx{0%{stroke-dashoffset:32}55%,100%{stroke-dashoffset:-111}}
  .intGlow{animation:intTx 2s ease-in-out infinite alternate}
- @media (prefers-reduced-motion:reduce){.intGlow{display:none}}
+ .reduced .intGlow{animation:none;display:none}
  </style>`
  if(m){
   return bar+

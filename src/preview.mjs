@@ -20,7 +20,7 @@ const html=`<!doctype html>
 *{box-sizing:border-box}
 body{margin:0;background:#080c12;color:#d4e5f7;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
 main{width:min(942px,100% - 30px);margin:12px auto 36px}
-nav{display:flex;justify-content:flex-end;gap:8px;padding:2px 0 9px;align-items:center}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:2px 0 9px;align-items:center}
 button{border:0;font:inherit;color:#adbed2;border-radius:6px;cursor:pointer;background:transparent;padding:6px 11px}
 button:hover,button[aria-pressed="true"]{background:#172537;color:#8ed2ff}
 button:focus-visible,[tabindex]:focus-visible{outline:2px solid #7abfee;outline-offset:-2px}
@@ -35,7 +35,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #7abfee;outline-
 .small #stage{max-width:402px}
 #stage .callout{pointer-events:none}
 #exit,#prev,#next,#pace{display:none}
-.zoom:not(.network) #pace{display:block;margin-right:auto;background:#102032;color:#c1daef;border:1px solid #263d52;border-radius:6px;padding:5px 6px;font:inherit;max-width:36vw}
+.zoom:not(.network):not(.reduced) #pace{display:block;margin-right:auto;background:#102032;color:#c1daef;border:1px solid #263d52;border-radius:6px;padding:5px 6px;font:inherit;max-width:36vw}
 @media(max-width:680px){.zoom:not(.network) #pace{font-size:12px;padding:5px 2px}}
 .zoom #size,.zoom #zoom,.zoom .buildingHead,.zoom #net,.zoom #enlargeNet,.zoom .netPanel{display:none}
 .zoom.network .netPanel{display:block}
@@ -63,6 +63,7 @@ body:has(.zoom){display:flex;align-items:center;justify-content:center;min-heigh
 <button id="size" aria-pressed="false">手机预览</button>
 <select id="pace" aria-label="楼宇通信到工业联网和机房与会议的转场时长"><option value="balanced">均衡</option><option value="fast">较快 · 1.24 秒</option><option value="slow">较慢 · 2.6 / 2.4 秒</option></select>
 <button id="prev" aria-label="上一个角度">←</button>
+<button id="motion" aria-pressed="false" title="关闭灯光闪烁和连线流光，直接切换园区视角">减少动效</button>
 <button id="pause">暂停动效</button>
 <button id="next" aria-label="下一个角度">→</button>
 <button id="enlargeNet">放大拓扑</button>
@@ -97,7 +98,7 @@ const rates={
 let clock=rates.balanced
 ${geometry.toString()}
 ${setup.toString()}
-const byId=s=>document.getElementById(s), ui=byId('ui'), stage=byId('stage'), drag=byId('drag'), small=matchMedia('(max-width:680px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+const byId=s=>document.getElementById(s), ui=byId('ui'), stage=byId('stage'), drag=byId('drag'), small=matchMedia('(max-width:680px)')
 const fallback=${JSON.stringify(fallback)}
 const mesh=geometry()
 const board=document.createElement('canvas')
@@ -146,7 +147,7 @@ function drawFrames(phase){
  for(let j=1;j<=6;j++)sprite(n+j*(reverse?-1:1))
 }
 let current=lens(0),lastIndex=-1
-let phone=false,zoom=false,network=false,paused=reduce.matches,angle=0,tour=0,travel=null,active=null,last=performance.now(),lastPaint=-1,oldY=0,hold=0
+let phone=false,zoom=false,network=false,paused=false,reduced=false,angle=0,tour=0,travel=null,active=null,last=performance.now(),lastPaint=-1,oldY=0,hold=0
 let svg,caps,narrow
 function refresh(){
  const narrowNow=small.matches||phone
@@ -180,6 +181,8 @@ function refresh(){
  sync();paint(true,current)
 }
 function sync(){
+ ui.classList.toggle('reduced',reduced)
+ byId('motion').setAttribute('aria-pressed',String(reduced))
  byId('pause').textContent=paused?'播放动效':'暂停动效'
  for(const a of stage.getAnimations({subtree:true})){
   if(paused)a.pause()
@@ -237,7 +240,7 @@ function snap(target){
  const span=Math.abs(toTime-fromTime)
  const adjacent=Number.isInteger(angle)&&Math.abs(target-angle)===1
  const ms=cached||adjacent?span:Math.max(540+distance*14,Math.abs(start[6]-dest[6])*1500)
- if(reduce.matches||span<.0001){angle=target;travel=null;paint(true,dest)}
+ if(reduced||span<.0001){angle=target;travel=null;paint(true,dest)}
  else travel={from:angle,to:target,start,dest,fromTime,toTime,plan:clock,previous:n,elapsed:0,ms:Math.max(150,ms)}
  hold=n+Math.max(3500,ms+600)
  tour=clock.cuts[mod(target,5)].start
@@ -276,7 +279,7 @@ function tick(now){
  }else if(!paused&&active===null&&now>hold){
   tour=mod(tour+dt,clock.period)
   const i=clock.cuts.findIndex(c=>tour<c.end),cut=clock.cuts[i]
-  angle=i+Math.max(0,(tour-cut.move)/cut.ms)
+  angle=reduced?i:i+Math.max(0,(tour-cut.move)/cut.ms)
   monitorRate(dt)
   paint()
  }
@@ -288,6 +291,14 @@ byId('expand').onclick=byId('zoom').onclick=()=>setZoom(true)
 byId('exit').onclick=()=>setZoom(false)
 byId('net').onclick=byId('enlargeNet').onclick=()=>setZoom(true,true)
 stage.addEventListener('click',e=>{if(network&&!e.target.closest('button'))setZoom(false)})
+byId('motion').onclick=()=>{
+ reduced=!reduced
+ // Start on a labelled view, even if the user switches mid-flight.
+ angle=Math.round(travel?.to??angle)
+ travel=null
+ tour=clock.cuts[mod(angle,5)].start
+ sync();paint(true)
+}
 byId('pause').onclick=()=>{paused=!paused;sync();if(paused&&!travel&&Math.abs(angle-Math.round(angle))>.0005)shift(0)}
 byId('prev').onclick=()=>shift(-1);byId('next').onclick=()=>shift(1)
 drag.onpointerdown=e=>{
@@ -317,7 +328,7 @@ drag.onkeydown=e=>{
  e.preventDefault()
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setZoom(false)})
-small.addEventListener('change',refresh);reduce.addEventListener('change',()=>{paused=reduce.matches;sync();shift(0)})
+small.addEventListener('change',refresh)
 refresh();requestAnimationFrame(tick)
 </script></body></html>`
 savePreview(html)

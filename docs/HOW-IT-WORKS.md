@@ -13,7 +13,7 @@
 
 ## README 到底加载了什么？
 
-[构建脚本](../src/build.mjs#L28-L34) 写到个人主页仓库里的内容很短。把替代文字缩短后，结构就是这样。
+[构建脚本](../src/build.mjs#L28-L45) 为个人主页生成了两种布局。把动画版的替代文字缩短后，图片部分的结构就是这样。
 
 ```html
 <a href="smart-campus.stl">
@@ -26,22 +26,22 @@
 
 浏览器按视口宽度选一张 SVG。窄屏版把内容重新排成纵向，电脑端把拓扑和园区并排放。点图时，最外层的链接才会带你去看模型。
 
-同一套 [园区几何数据](../src/campus.mjs) 有三个去处。
+两种布局都默认播放动画，不随系统的「减少动态效果」设置自动切换。如需静止画面，点主页底部的「查看静态版」。这个链接打开 `reduced-motion.md`，页面会根据屏幕宽度选择一张单独生成的静态 SVG。
+
+同一套 [园区几何数据](../src/campus.mjs) 有四个去处。
 
 | 在哪里看 | 你能做什么 | 浏览器拿到了什么 |
 | --- | --- | --- |
 | [个人主页](https://github.com/MCNYY117) | 看楼自动旋转、网线里有光经过 | 一张 SVG，里面有矢量图形、CSS 动画和 282 张 WebP |
+| [静态版](https://github.com/MCNYY117/MCNYY117/blob/main/reduced-motion.md) | 停下来读拓扑和设备标注 | 一张静态 SVG，园区、指示灯和连线都保持静止 |
 | [点击后打开的模型](https://github.com/MCNYY117/MCNYY117/blob/main/smart-campus.stl) | 拖动旋转，自由选角度 | 一个 STL 文件，由 [GitHub 的 3D 查看器](https://docs.github.com/zh/repositories/working-with-files/using-files/working-with-non-code-files) 展示 |
-| [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) | 本地打开 HTML，沿预设路线拖动、暂停或调速 | 带模型、WebGL 渲染器和备用帧的独立网页 |
+| [下载交互预览](https://github.com/MCNYY117/github-profile-campus/releases/latest/download/NYY-preview.html) | 本地打开 HTML，拖动、调速、减少动效或暂停 | 带模型、WebGL 渲染器和备用帧的独立网页 |
 
 ## 先试一根会发光的网线
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="wire.svg#still">
-  <img src="wire.svg" alt="蓝色网线上的一段白光从 CORE 流向 ACCESS">
-</picture>
+![蓝色网线上的一段白光从 CORE 流向 ACCESS](wire.svg)
 
-[打开这个独立的 SVG 示例](wire.svg)。只想给自己的 README 加一点动效，可以直接拿这根线做实验。若系统启用了「减少动态效果」，这里会显示静止的网线。
+把 [wire.svg](wire.svg) 保存到本地，用浏览器直接打开。在地址末尾加上 `#still` 并回车，白光就会消失。去掉 `#still` 可以恢复播放。这个小实验用的是 SVG 里的 `:target` 选择器。GitHub 文件预览页的网址片段可能只作用于外层页面，所以主页另提供了独立的静态版。
 
 把同一条曲线画几遍，下面几层负责线缆的轮廓、蓝色外皮和反光。最上面叠一条虚线，只露出一小截白色。以下是示例中控制白光的部分。
 
@@ -92,7 +92,7 @@ SVG 通过 `<img>` 嵌入页面时，[浏览器会限制脚本执行和外部资
 
 [导出 STL](../src/campus.mjs#L208-L220) 时，只写入三角面的法线和顶点。为了让人看清电梯轿厢，导出时还跳过了 96 个透明玻璃三角面，留下 22,684 个面。主页动画和 STL 都从原始模型生成，二者可以独立使用。
 
-想看带光照、颜色和玻璃的实时模型，可以打开上面的 HTML 预览。[预览程序](../src/preview.mjs#L102-L146) 优先用 WebGL 实时绘制。遇到不支持 WebGL、只有软件渲染或绘制太慢的环境，会[切回 Canvas 2D](../src/preview.mjs#L256-L283)，按拖动进度选取同一批 WebP。
+想看带光照、颜色和玻璃的实时模型，可以打开上面的 HTML 预览。[预览程序](../src/preview.mjs#L103-L148) 优先用 WebGL 实时绘制。遇到不支持 WebGL、只有软件渲染或绘制太慢的环境，会[切回 Canvas 2D](../src/preview.mjs#L259-L287)，按拖动进度选取同一批 WebP。
 
 ## 自己验证一下
 

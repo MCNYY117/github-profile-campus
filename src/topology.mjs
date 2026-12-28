@@ -58,7 +58,7 @@ export function topology() {
     <style>
       @keyframes tpFlow{0%{stroke-dashoffset:10}75%,100%{stroke-dashoffset:-112}}
       .tpPacket{animation:tpFlow 2.5s ease-in-out infinite alternate}
-      @media (prefers-reduced-motion:reduce){.tpPacket{animation:none;opacity:0}}
+      .reduced .tpPacket{animation:none;display:none}
     </style>
     ${paths.map(([d,c],i)=>link(d,c,i)).join('')}
     ${node(0,2,blue,'wifi','无线 AP')}

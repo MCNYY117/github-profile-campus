@@ -1,6 +1,6 @@
 {
   "name": "github-profile-campus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "GitHub 个人主页 · 用 SVG、WebGL 和三维园区展示企业 IT 架构",
   "license": "GPL-3.0-only",

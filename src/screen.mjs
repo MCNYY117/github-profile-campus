@@ -58,7 +58,7 @@ function globe(m,mode){
  }
  const a=cuts[3],b=cuts[4]
  css+='@keyframes depthCue{0%,'+percent(a.move)+',100%{opacity:1}'+percent(a.move+.45*a.ms)+','+percent(b.move+.55*b.ms)+'{opacity:0}}.halo{animation:depthCue '+duration+' linear infinite}'
- return `<style>${css}@media(prefers-reduced-motion:reduce){.halo,.turn,.callout{animation:none!important}.callout:not(.view0){opacity:0}}</style>${pictures}${labels}`
+ return `<style>${css}</style>${pictures}${labels}`
 }
 export function screen(m,mode){
  const {cx,cy,frame:top}=layouts[+m]
